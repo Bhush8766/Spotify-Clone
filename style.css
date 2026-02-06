@@ -51,7 +51,7 @@ body {
     background-color: rgb(23, 23, 23);
     height: 40px;
     width: 450px;
-    margin-top: 15px;
+    margin-top: 13px;
 }
 
 .inputBox i {
@@ -64,7 +64,7 @@ body {
 .inputBox input {
     background-color: rgb(23, 23, 23);
     height: 25px;
-    width: 345px;
+    width: 75%;
     border: none;
     color: gray;
     font-size: 15px;
@@ -80,7 +80,7 @@ body {
 }
 
 .NavbarContent {
-    margin-top: 25px;
+    margin-top: 5px;
     display: flex;
     gap: 10px;
     margin-left: 300px;
@@ -103,7 +103,7 @@ body {
 .Install {
     color: #fff;
     display: flex;
-    margin-top: 25px;
+    margin-top: 5px;
     margin-left: 40px;
     cursor: pointer;
 }
@@ -354,31 +354,50 @@ body {
 
 
 
-/* =========================
-   RESPONSIVE DESIGN
-========================= */
+
+
+
+
+
+
+/*---------------------------------------------------*/
+
+
+img {
+  max-width: 100%;
+}
+
+.rightSide {
+  width: 100%;
+}
+
+.music-slider {
+  overflow-x: auto;
+  scroll-behavior: smooth;
+}
+
+.music-slider::-webkit-scrollbar {
+  display: none;
+}
+
+/* Laptop (1024px and below) */
 
 @media (max-width: 1024px) {
-
   .NavbarContent {
-    margin-left: 50px;
+    margin-left: 100px;
   }
 
   .inputBox {
     width: 300px;
   }
-
+  
   .inputBox input {
-    width: 200px;
+    width: 60%;
+    font-size: 13px;
   }
 
   .leftSide {
     width: 35%;
-    height: auto;
-  }
-
-  .rightSide {
-    width: 65%;
   }
 
   .card {
@@ -387,35 +406,30 @@ body {
 }
 
 
-/* Mobile (max-width: 768px) */
+/* Tablet (768px and below) */
+
 @media (max-width: 768px) {
 
   /* Navbar */
-  .Navbar {
-    flex-wrap: wrap;
-    height: auto;
-    padding: 10px;
-  }
-
   .NavbarContent,
   .Install {
-    display: none; /* hide on mobile */
+    display: none;
   }
 
   .inputBox {
-    width: 100%;
-    margin: 10px 0;
+    width: 220px;
   }
 
   .inputBox input {
-    width: 65%;
+    width: 50%;
+    font-size: 13px;
   }
 
-  .btn {
-    margin-left: auto;
+  .btnSignUp {
+    display: none;
   }
 
-  /* Main layout */
+  /* Layout */
   .MainContainer {
     flex-direction: column;
   }
@@ -430,58 +444,86 @@ body {
     width: 100%;
   }
 
-  /* Cards */
-  .music-slider {
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .music-slider::-webkit-scrollbar {
-    display: none;
+  .leftTop {
+    justify-content: space-between;
   }
 
   .card {
     min-width: 140px;
   }
-
-  /* Spotify bottom bar */
-  .spotify-preview {
-    flex-direction: column;
-    gap: 8px;
-    text-align: center;
-  }
 }
 
 
-/* Small Mobile (max-width: 480px) */
+/* Mobile (480px and below) */
+
 @media (max-width: 480px) {
 
+  /* Navbar */
   .Navbar img {
     height: 30px;
-    margin-left: 10px;
+    margin-left: 15px;
   }
 
   .homeLogo {
-    height: 40px;
-    width: 40px;
+    height: 38px;
+    width: 38px;
+  }
+
+  .inputBox {
+    width: 180px;
+    height: 35px;
+  }
+
+  .inputBox input {
+    width: 40%;
+    font-size: 13px;
   }
 
   .btnLogin {
+    height: 40px;
     width: 80px;
     font-size: 13px;
   }
 
-  .leftTop {
-    flex-direction: column;
-    gap: 10px;
+  /* Sidebar */
+  .leftSide {
+    position: fixed;
+    top: 70px;              /* below navbar */
+    left: -100%;           /* hidden */
+    width: 85%;
+    height: calc(80vh - 70px);
+    z-index: 20000;
+    transition: left 0.3s ease;
+    display: block;
+  }
+
+  .leftSide.active {
+    left: 0;               /* show sidebar */
+  }
+  /* Main */
+  .rightSide {
+    margin: 5px;
+    padding: 10px;
+  }
+
+  .rightSide h1 {
+    font-size: 18px;
+  }
+
+  .card {
+    min-width: 130px;
+    height: auto;
   }
 
   .cardImg {
     height: 140px;
   }
 
-  .cardArtists {
-    height: 120px;
+  /* Bottom preview */
+  .spotify-preview {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
   }
 
   .preview-btn {

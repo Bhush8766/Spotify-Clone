@@ -13,7 +13,7 @@
 
 <body>
     <nav class="Navbar">
-        <img src="./assets/Spotify_Primary_Logo_RGB_White.png" alt="">
+        <img src="./assets/Spotify_Primary_Logo_RGB_White.png" alt="" id="spotifyLogo">
         <div class="homeLogo">
             <i class="fa-solid fa-house"></i>
         </div>
@@ -94,7 +94,7 @@
 
             <h1>Trending songs</h1>
 
-            <div class="music-slider" id="musicSlider">
+            
 
 
                 <div class="music-slider" id="musicSlider">
@@ -135,17 +135,17 @@
                         <p>Artist Name</p>
                     </div>
                 </div>
-            </div>
+            
 
 
 
 
              <h1>Popular artists</h1>
 
-            <div class="music-slider" id="musicSlider">
+            
 
 
-                <div class="music-slider" id="musicSlider">
+                <div class="music-slider">
 
                     <div class="card">
                         <img src="./assets/artist1.jpg" class="cardImg cardArtists">
@@ -183,7 +183,7 @@
                         <p>Artist Name</p>
                     </div>
                 </div>
-            </div>
+            
 
 
 
@@ -191,10 +191,10 @@
 
             <h1>Trending songs</h1>
 
-            <div class="music-slider" id="musicSlider">
+            
 
 
-                <div class="music-slider" id="musicSlider">
+                <div class="music-slider">
 
                     <div class="card">
                         <img src="./assets/song7.jpg" class="cardImg">
@@ -236,7 +236,7 @@
                 </div>
 
 
-            </div>
+            
 
 
 
@@ -259,6 +259,17 @@
     <button class="preview-btn">Sign up free</button>
   </div>
 </div>
+
+
+<script>
+  const spotifyLogo = document.getElementById("spotifyLogo");
+  const leftSide = document.querySelector(".leftSide");
+
+  spotifyLogo.addEventListener("click", () => {
+    leftSide.classList.toggle("active");
+  });
+</script>
+
 
 </body>
 
